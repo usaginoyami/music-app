@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.UsagiMusic" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0B0D</item>
+        <item name="android:colorBackground">#0B0B0D</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Tela de abertura: fundo escuro + coelho. Depois vira o tema normal. -->
+    <style name="Theme.UsagiMusic.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0B0B0D</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.UsagiMusic</item>
+    </style>
+</resources>
