@@ -63,28 +63,3 @@ jobs:
           name: UsagiMusic-signed-apk
           path: UsagiMusic.apk
           if-no-files-found: error
-
-  publish:
-    needs: build
-    if: needs.build.outputs.signed == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: UsagiMusic-signed-apk
-          path: release-apk
-      - name: Remover APK antigo assinado com debug
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release delete-asset latest UsagiMusic-debug.apk --yes || true
-      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-        with:
-          tag_name: latest
-          files: release-apk/UsagiMusic.apk
-          name: Usagi Music
-          generate_release_notes: true
-          prerelease: true
-          make_latest: false
-          overwrite_files: true
